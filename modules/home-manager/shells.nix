@@ -3,6 +3,10 @@
     "${pkgs.starship}/bin"
   ];
 
+  home.sessionVariables = {
+    EDITOR = "nvim";
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
