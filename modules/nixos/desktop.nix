@@ -23,6 +23,11 @@
     config.common.default = "gtk";
   };
 
+  # Installed system-wide rather than via home-manager: some apps (e.g. Claude
+  # Desktop) reset PATH to the system profile before calling xdg-open, so a
+  # browser that only lives in the per-user profile can't be launched.
+  programs.firefox.enable = true;
+
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;

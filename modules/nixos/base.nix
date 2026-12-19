@@ -1,9 +1,13 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   nix.gc = {
     automatic = true;
-    dates = "day";
+    dates = "daily";
     options = "--delete-older-than 7d";
   };
 
@@ -34,6 +38,10 @@
   networking.networkmanager.enable = true;
   programs.zsh.enable = true;
 
+  # Run generic-linux binaries that tools download at runtime
+  # (e.g. `t3 up` fetches and executes a pinned prebuilt t3 runtime).
+  programs.nix-ld.enable = true;
+
   users.users.colin = {
     isNormalUser = true;
     description = "Colin Leftwich";
@@ -44,7 +52,15 @@
     ];
   };
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "electron-40.10.5" # required by vesktop until nixpkgs updates its electron
+      "minio-2025-10-15T17-29-55Z" # required by services.minio on s3
+    ];
+  };
+
+  nixpkgs.overlays = [inputs.claude-desktop.overlays.default];
 
   environment.systemPackages = with pkgs; [
     git
