@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs before every push: the flake must evaluate, and no secret may be committed.
+# Enable once per clone with: just hooks
+set -euo pipefail
+echo "pre-push: nix flake check"
+nix flake check --no-build
+echo "pre-push: secret scan"
+nix run nixpkgs#gitleaks -- git --no-banner --redact .
