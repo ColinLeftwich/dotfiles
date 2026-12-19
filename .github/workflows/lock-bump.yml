@@ -1,0 +1,26 @@
+# Opens a flake.lock update PR every Monday. It never merges itself:
+# Colin lands it with `just accept <pr>`, which makes it one signed commit.
+# Needs a repo secret LOCK_BUMP_TOKEN (a fine-grained token with contents and
+# pull-requests write on this repo): PRs opened with the default token don't
+# trigger CI, so the build check would never run on them.
+name: lock-bump
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - uses: DeterminateSystems/update-flake-lock@da03c0f078bc4b2c37ee4f7e072d34bf8f188bb3 # v29
+        with:
+          token: ${{ secrets.LOCK_BUMP_TOKEN }}
+          pr-title: "flake.lock: weekly update"
+          pr-labels: dependencies
