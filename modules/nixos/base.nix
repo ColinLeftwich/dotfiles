@@ -56,7 +56,6 @@
     allowUnfree = true;
     permittedInsecurePackages = [
       "electron-40.10.5" # required by vesktop until nixpkgs updates its electron
-      "minio-2025-10-15T17-29-55Z" # required by services.minio on s3
     ];
   };
 
