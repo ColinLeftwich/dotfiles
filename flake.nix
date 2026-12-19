@@ -30,16 +30,20 @@
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-stable,
     ...
   } @ inputs: let
-    mkNixOSConfig = path:
+    # Desktop and laptop use nixpkgs (unstable); servers and VMs nixpkgs-stable.
+    mkNixOSConfig = nixpkgs: path:
       nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [path];
       };
   in {
     nixosConfigurations = {
-      workstation = mkNixOSConfig ./machines/workstation/configuration.nix;
+      workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
+      vm-base = mkNixOSConfig nixpkgs-stable ./machines/vm-base/configuration.nix;
+      installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
     };
   };
 }

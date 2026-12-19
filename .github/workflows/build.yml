@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [workstation]
+        machine: [workstation, vm-base, installer]
     steps:
       # The runner has about 14 GB free; a desktop closure needs more.
       - name: Free disk space
@@ -34,3 +34,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
       - run: nix build --print-build-logs .#nixosConfigurations.${{ matrix.machine }}.config.system.build.toplevel
+
+  # On main only: publish the VM base image and installer ISO as the rolling
+  # "latest" release, for OpenTofu and nixos-anywhere to download.
+  images:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+      - run: nix build -o vm-image .#nixosConfigurations.vm-base.config.system.build.image
+      - run: nix build -o iso .#nixosConfigurations.installer.config.system.build.isoImage
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Compressed inside the qcow2 (still a plain qcow2 Proxmox imports):
+          # about 0.7 GB instead of 2.3, under GitHub's 2 GiB asset limit.
+          nix shell nixpkgs#qemu-utils -c qemu-img convert -c -O qcow2 vm-image/*.qcow2 vm-base.qcow2
+          cp iso/iso/*.iso installer.iso
+          gh release view latest >/dev/null 2>&1 \
+            || gh release create latest --title "Latest images" --notes "Rebuilt from main on every push." --latest
+          gh release upload latest vm-base.qcow2 installer.iso --clobber
