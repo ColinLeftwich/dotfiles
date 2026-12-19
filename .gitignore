@@ -1,3 +1,12 @@
 .env
 chenglab
 .gitignore
+
+# OpenTofu: state and variables can hold secrets; never commit them
+tofu/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+# nix build output links
+result
+result-*
