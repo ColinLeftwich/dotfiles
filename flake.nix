@@ -40,6 +40,10 @@
         modules = [path];
       };
   in {
+    checks.x86_64-linux.vm-base = import ./tests/vm-base.nix {
+      pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+    };
+
     nixosConfigurations = {
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
       vm-base = mkNixOSConfig nixpkgs-stable ./machines/vm-base/configuration.nix;

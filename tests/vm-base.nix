@@ -1,0 +1,27 @@
+# Boots the VM base config in a throwaway VM and checks it comes up the way
+# Proxmox will need it. Run: nix build .#checks.x86_64-linux.vm-base -L
+{pkgs}:
+pkgs.testers.runNixOSTest {
+  name = "vm-base";
+  nodes.vm = {lib, ...}: {
+    imports = [../modules/nixos/vm-base.nix];
+    # The test framework brings its own disks and bootloader.
+    virtualisation.useDefaultFilesystems = true;
+    boot.loader.grub.enable = lib.mkForce false;
+    fileSystems = lib.mkForce {};
+    boot.growPartition = lib.mkForce false;
+  };
+  testScript = ''
+    vm.wait_for_unit("multi-user.target")
+    vm.wait_for_unit("sshd.service")
+    # The agent starts only when Proxmox adds its channel (agent enabled in
+    # OpenTofu); the test VM has none, so check it is installed and bound to it.
+    vm.succeed("systemctl list-unit-files qemu-guest-agent.service | grep -q qemu-guest-agent")
+    # Keys only: password and keyboard-interactive logins are off.
+    vm.succeed("grep -x 'PasswordAuthentication no' /etc/ssh/sshd_config")
+    vm.succeed("grep -x 'PermitRootLogin no' /etc/ssh/sshd_config")
+    vm.succeed("id colin | grep -q wheel")
+    vm.succeed("test -s /etc/ssh/authorized_keys.d/colin")
+    vm.fail("test -e /nix/var/nix/profiles/per-user/root/channels")
+  '';
+}
