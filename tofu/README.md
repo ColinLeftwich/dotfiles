@@ -1,6 +1,6 @@
 # tofu
 
-OpenTofu config for the Proxmox host: the NixOS base image and one VM per
+OpenTofu config for the Proxmox host: the installer ISO and one VM per
 service. Provider: `bpg/proxmox`, pinned in `versions.tf`.
 
 ## Run
@@ -20,8 +20,10 @@ tofu -chdir=tofu plan
 tofu -chdir=tofu apply
 ```
 
-One-time Proxmox setup: the `local` storage must allow the `Import` content
-type (Datacenter > Storage > local > Content), or the image download fails.
+One-time Proxmox setup: the `local` storage must allow the `ISO image` content
+type (Datacenter > Storage > local > Content; on by default), or the installer
+download fails. A new VM boots the installer from its empty disk's fallback;
+nixos-anywhere then installs the VM's config.
 
 ## Add a VM
 

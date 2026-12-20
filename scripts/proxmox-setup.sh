@@ -72,14 +72,14 @@ done <<<"$keys"
 grep -q '^iface vmbr0' /etc/network/interfaces \
   || echo "WARNING: no vmbr0 in /etc/network/interfaces; create the bridge in the UI."
 
-# --- 6. Storage: let 'local' hold disk images that OpenTofu imports ----------
-# bpg/proxmox download_file with content_type "import" needs the import type.
-pvesm set local --content iso,vztmpl,backup,import
+# --- 6. Storage: let 'local' hold the installer ISO OpenTofu downloads -------
+# Proxmox's default for 'local'; set explicitly so OpenTofu's ISO download works.
+pvesm set local --content iso,vztmpl,backup
 
 # The spinning disk becomes VM data storage later. Which disk is which is not
 # verified, so this script never formats or partitions anything. Check lsblk,
 # then run by hand (MANUAL, DESTROYS DATA ON THAT DISK, replace /dev/sdX):
-#   pvesm add dir hdd --path /mnt/hdd --content images,import   # after mkfs + fstab
+#   pvesm add dir hdd --path /mnt/hdd --content images   # after mkfs + fstab
 echo "--- Disks (nothing is changed here) ---"
 lsblk -o NAME,SIZE,TYPE,ROTA,MODEL,MOUNTPOINTS
 

@@ -1,15 +1,18 @@
 # Boots the VM base config in a throwaway VM and checks it comes up the way
 # Proxmox will need it. Run: nix build .#checks.x86_64-linux.vm-base -L
-{pkgs}:
+{
+  inputs,
+  pkgs,
+}:
 pkgs.testers.runNixOSTest {
   name = "vm-base";
+  node.specialArgs = {inherit inputs;};
   nodes.vm = {lib, ...}: {
     imports = [../modules/nixos/vm-base.nix];
-    # The test framework brings its own disks and bootloader.
-    virtualisation.useDefaultFilesystems = true;
+    # The test framework brings its own disks and bootloader, so disko's
+    # layout (applied only at install) is switched off here.
+    disko.enableConfig = false;
     boot.loader.grub.enable = lib.mkForce false;
-    fileSystems = lib.mkForce {};
-    boot.growPartition = lib.mkForce false;
   };
   testScript = ''
     vm.wait_for_unit("multi-user.target")

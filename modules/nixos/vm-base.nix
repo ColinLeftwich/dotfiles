@@ -1,15 +1,41 @@
 # Shared base for every homelab VM (stable channel). Kept minimal: each later
 # issue adds one piece (Tailscale join, sops, comin, monitoring) here.
-{modulesPath, ...}: {
+# A VM starts empty, boots the installer ISO, and nixos-anywhere installs it.
+{
+  inputs,
+  modulesPath,
+  ...
+}: {
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
-    # Disk layout and bootloader for the VM, and its qcow2 image
-    # (system.build.image): root on the "nixos" label, grown to fill the disk.
-    (modulesPath + "/virtualisation/disk-image.nix")
+    inputs.disko.nixosModules.disko
   ];
 
-  # Legacy BIOS boot: Proxmox's default (SeaBIOS), so OpenTofu needs no EFI disk.
-  image.efiSupport = false;
+  # Disk layout, applied by nixos-anywhere at install: the VM's one disk
+  # (virtio0 in OpenTofu), GPT with a BIOS boot partition for GRUB, and the
+  # rest ext4. Legacy BIOS: Proxmox's default (SeaBIOS), so no EFI disk.
+  # disko also sets GRUB's install device from the BIOS boot partition.
+  disko.devices.disk.main = {
+    type = "disk";
+    device = "/dev/vda";
+    content = {
+      type = "gpt";
+      partitions = {
+        bios = {
+          size = "1M";
+          type = "EF02";
+        };
+        root = {
+          size = "100%";
+          content = {
+            type = "filesystem";
+            format = "ext4";
+            mountpoint = "/";
+          };
+        };
+      };
+    };
+  };
 
   services.qemuGuest.enable = true;
 

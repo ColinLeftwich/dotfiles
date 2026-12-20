@@ -1,4 +1,5 @@
-# One VM per service, all booting from the shared NixOS base image.
+# One VM per service. Each starts with an empty disk and the installer ISO;
+# nixos-anywhere then installs the VM's own config onto the disk.
 # Adding a VM is one entry in local.vms.
 
 variable "node_name" {
@@ -22,14 +23,13 @@ locals {
   }
 }
 
-# The base image, downloaded once onto the node. The `local` storage must allow
-# the "Import" content type (Datacenter > Storage > local > Content).
-resource "proxmox_download_file" "vm_base" {
+# The generic installer ISO from CI, downloaded once onto the node.
+resource "proxmox_download_file" "installer" {
   node_name    = var.node_name
   datastore_id = "local"
-  content_type = "import"
-  url          = "https://github.com/ColinLeftwich/dotfiles/releases/download/latest/vm-base.qcow2"
-  file_name    = "vm-base.qcow2"
+  content_type = "iso"
+  url          = "https://github.com/ColinLeftwich/dotfiles/releases/download/latest/installer.iso"
+  file_name    = "nixos-installer.iso"
 }
 
 resource "proxmox_virtual_environment_vm" "service" {
@@ -56,13 +56,19 @@ resource "proxmox_virtual_environment_vm" "service" {
 
   disk {
     datastore_id = "local-lvm"
-    import_from  = proxmox_download_file.vm_base.id
     interface    = "virtio0"
     size         = each.value.disk
     discard      = "on"
   }
 
-  boot_order = ["virtio0"]
+  # The empty disk doesn't boot, so the first boot falls through to the
+  # installer; once installed, the disk boots first.
+  boot_order = ["virtio0", "ide2"]
+
+  cdrom {
+    file_id   = proxmox_download_file.installer.id
+    interface = "ide2"
+  }
 
   network_device {
     bridge = "vmbr0"
@@ -109,13 +115,19 @@ resource "proxmox_virtual_environment_vm" "test" {
 
   disk {
     datastore_id = "local-lvm"
-    import_from  = proxmox_download_file.vm_base.id
     interface    = "virtio0"
     size         = 10
     discard      = "on"
   }
 
-  boot_order = ["virtio0"]
+  # The empty disk doesn't boot, so the first boot falls through to the
+  # installer; once installed, the disk boots first.
+  boot_order = ["virtio0", "ide2"]
+
+  cdrom {
+    file_id   = proxmox_download_file.installer.id
+    interface = "ide2"
+  }
 
   network_device {
     bridge = "vmbr0"

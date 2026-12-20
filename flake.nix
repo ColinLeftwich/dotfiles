@@ -21,6 +21,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Partitions a machine's disk when nixos-anywhere installs it.
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     claude-desktop = {
       url = "github:aaddrick/claude-desktop-debian";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -42,12 +48,13 @@
   in {
     checks.x86_64-linux = {
       vm-base = import ./tests/vm-base.nix {
+        inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };
       # The service template must build on the VM base.
       service-template =
         (mkNixOSConfig nixpkgs-stable {
-          imports = [./machines/vm-base/configuration.nix ./templates/service.nix];
+          imports = [./machines/test/configuration.nix ./templates/service.nix];
         })
         .config
         .system
@@ -57,7 +64,7 @@
 
     nixosConfigurations = {
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
-      vm-base = mkNixOSConfig nixpkgs-stable ./machines/vm-base/configuration.nix;
+      test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
     };
   };
