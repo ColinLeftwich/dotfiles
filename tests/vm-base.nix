@@ -23,5 +23,11 @@ pkgs.testers.runNixOSTest {
     vm.succeed("id colin | grep -q wheel")
     vm.succeed("test -s /etc/ssh/authorized_keys.d/colin")
     vm.fail("test -e /nix/var/nix/profiles/per-user/root/channels")
+    # Metrics answer, with systemd unit states, and port 9100 is not opened
+    # on every interface (only on tailscale0).
+    vm.wait_for_open_port(9100)
+    vm.succeed("curl -sf localhost:9100/metrics > /tmp/m && grep -q node_systemd_unit_state /tmp/m")
+    vm.succeed("iptables -S nixos-fw | grep -- '--dport 9100' | grep -q tailscale0")
+    vm.fail("iptables -S nixos-fw | grep -- '--dport 9100' | grep -vq tailscale0")
   '';
 }
