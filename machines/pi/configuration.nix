@@ -1,4 +1,4 @@
-# DRAFT, not wired into flake.nix. See docs/explorations/pi5-controller.md.
+# DRAFT, not wired into flake.nix. Notes are in the docs repo (explorations/pi5-controller.md).
 #
 # The deploy controller: a Raspberry Pi 5 on nixos-unstable (Pi 5 support isn't
 # in a stable release yet). It only orchestrates; heavy builds happen elsewhere.

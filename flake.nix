@@ -44,7 +44,7 @@
       vm-base = import ./tests/vm-base.nix {
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };
-      # The service template (docs/patterns.md) must build on the VM base.
+      # The service template must build on the VM base.
       service-template =
         (mkNixOSConfig nixpkgs-stable {
           imports = [./machines/vm-base/configuration.nix ./templates/service.nix];

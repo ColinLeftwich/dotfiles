@@ -1,4 +1,4 @@
-# DRAFT, not wired into flake.nix. See docs/explorations/pi5-controller.md.
+# DRAFT, not wired into flake.nix. Notes are in the docs repo (explorations/pi5-controller.md).
 #
 # Raspberry Pi 5 hardware and disk layout.
 # Boot chain: EEPROM -> firmware on the microSD -> U-Boot -> extlinux.conf on the

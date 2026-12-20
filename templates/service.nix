@@ -1,6 +1,6 @@
 # Template for one homelab service: copy to services/<name>.nix and replace
 # "example". One file per service; plain upstream NixOS options only, no custom
-# options. The how and why are in docs/patterns.md.
+# options. The pattern is described in the docs repo (patterns.md).
 {...}: {
   # 1. The service itself, from its upstream NixOS module.
   #    services.example.enable = true;
