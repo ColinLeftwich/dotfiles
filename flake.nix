@@ -62,6 +62,16 @@
         .toplevel;
     };
 
+    # `nix run .#provision -- <machine> --host <address>` (scripts/provision.sh).
+    packages.x86_64-linux.provision = let
+      pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+    in
+      pkgs.writeShellApplication {
+        name = "provision";
+        runtimeInputs = with pkgs; [openssh ssh-to-age sops git gh curl jq nixos-anywhere];
+        text = builtins.readFile ./scripts/provision.sh;
+      };
+
     nixosConfigurations = {
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
       test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
