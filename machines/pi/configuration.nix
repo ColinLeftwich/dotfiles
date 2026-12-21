@@ -5,6 +5,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/comin.nix
+    ../../modules/nixos/node-exporter.nix
   ];
 
   networking.hostName = "pi";
@@ -57,14 +58,6 @@
   services.journald.settings.Journal.SystemMaxUse = "200M";
 
   time.timeZone = "America/Chicago";
-
-  # Metrics for Prometheus on the monitoring VM (monitoring-and-recovery D2),
-  # including failed systemd units. Reachable over Tailscale only.
-  services.prometheus.exporters.node = {
-    enable = true;
-    enabledCollectors = ["systemd"];
-  };
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [9100];
 
   environment.systemPackages = [pkgs.age pkgs.sops];
 
