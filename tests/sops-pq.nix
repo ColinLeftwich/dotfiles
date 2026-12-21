@@ -36,6 +36,8 @@
     system.extraDependencies = [fixture];
     sops.age.sshKeyPaths = [];
     sops.gnupg.sshKeyPaths = [];
+    # The secrets file is built by the test, so it doesn't exist at eval time.
+    sops.validateSopsFiles = false;
     sops.defaultSopsFile = "${fixture}/secrets.yaml";
     sops.secrets.test-secret = {
       owner = "colin";
