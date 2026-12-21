@@ -71,6 +71,10 @@
         inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };
+      garage = import ./tests/garage.nix {
+        inherit inputs;
+        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+      };
       # The service template must build on the VM base.
       service-template =
         (mkNixOSConfig nixpkgs-stable {
@@ -96,6 +100,7 @@
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
       test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
+      garage = mkNixOSConfig nixpkgs-stable ./machines/garage/configuration.nix;
       # aarch64: built on the desktop through emulation, not in CI.
       pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
     };
