@@ -24,7 +24,7 @@ pkgs.testers.runNixOSTest {
     vm.succeed("grep -x 'PasswordAuthentication no' /etc/ssh/sshd_config")
     vm.succeed("grep -x 'PermitRootLogin no' /etc/ssh/sshd_config")
     # One host key, the hybrid post-quantum one.
-    vm.succeed("grep -x 'HostKey /etc/ssh/ssh_host_mldsa44-ed25519_key' /etc/ssh/sshd_config")
+    vm.succeed("grep -x 'HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key' /etc/ssh/sshd_config")
     vm.fail("grep -E '^HostKey .*ssh_host_(rsa|ed25519)_key$' /etc/ssh/sshd_config")
     vm.succeed("ssh-keyscan localhost 2>/dev/null | grep -q ssh-mldsa44-ed25519")
     vm.fail("ssh-keyscan -t rsa,ed25519 localhost 2>/dev/null | grep -q .")

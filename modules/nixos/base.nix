@@ -19,6 +19,14 @@
     enable = true;
     settings.PasswordAuthentication = false;
     settings.PermitRootLogin = "no";
+    # One host key, hybrid post-quantum, put in place by provision --here; no
+    # RSA or ed25519 host keys.
+    hostKeys = [
+      {
+        type = "mldsa44-ed25519";
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+      }
+    ];
   };
 
   time.timeZone = "America/Chicago";
@@ -44,6 +52,8 @@
 
   users.users.colin = {
     isNormalUser = true;
+    # Pinned so provision can restore colin's SSH-out key with the right owner.
+    uid = 1000;
     description = "Colin Leftwich";
     extraGroups = ["networkmanager" "wheel"];
     shell = pkgs.zsh;

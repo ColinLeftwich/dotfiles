@@ -73,7 +73,7 @@
       };
 
     nixosConfigurations = {
-      workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
+      desktop = mkNixOSConfig nixpkgs ./machines/desktop/configuration.nix;
       test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
     };
