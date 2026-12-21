@@ -63,6 +63,7 @@ in {
     typst
     discord # patched, see above
     github-cli
+    bitwarden-cli
     fastfetch
     # protonvpn-gui
   ];
