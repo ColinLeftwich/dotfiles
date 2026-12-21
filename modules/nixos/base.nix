@@ -58,7 +58,7 @@
     extraGroups = ["networkmanager" "wheel"];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keyFiles = [
-      (builtins.path {path = ../../colin.keys;})
+      (builtins.path {path = ../../keys/colin.pub;})
     ];
   };
 

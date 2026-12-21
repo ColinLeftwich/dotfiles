@@ -63,7 +63,7 @@
   users.users.colin = {
     isNormalUser = true;
     extraGroups = ["wheel"];
-    openssh.authorizedKeys.keyFiles = [../../colin.keys];
+    openssh.authorizedKeys.keyFiles = [../../keys/colin.pub];
   };
   # Login is SSH-key only, so there's no password to type for sudo.
   security.sudo.wheelNeedsPassword = false;
