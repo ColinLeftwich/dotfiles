@@ -13,8 +13,12 @@ pkgs.testers.runNixOSTest {
     # layout (applied only at install) is switched off here.
     disko.enableConfig = false;
     boot.loader.grub.enable = lib.mkForce false;
+    # The watchdog Proxmox gives each VM (OpenTofu: i6300esb, action reset).
+    virtualisation.qemu.options = ["-device i6300esb" "-action watchdog=reset"];
   };
   testScript = ''
+    # Reboots allowed, so the VM comes back after the watchdog resets it.
+    vm.start(allow_reboot=True)
     vm.wait_for_unit("multi-user.target")
     vm.wait_for_unit("sshd.service")
     # The agent starts only when Proxmox adds its channel (agent enabled in
@@ -37,5 +41,21 @@ pkgs.testers.runNixOSTest {
     vm.succeed("curl -sf localhost:9100/metrics > /tmp/m && grep -q node_systemd_unit_state /tmp/m")
     vm.succeed("iptables -S nixos-fw | grep -- '--dport 9100' | grep -q tailscale0")
     vm.fail("iptables -S nixos-fw | grep -- '--dport 9100' | grep -vq tailscale0")
+
+    # Watchdog: the driver loads by itself and systemd checks in every 30s.
+    vm.succeed("lsmod | grep -q '^i6300esb'")
+    vm.succeed("test -e /dev/watchdog0")
+    vm.succeed("journalctl -b -o cat | grep -q 'hardware timeout of 30s'")
+    # Crash the kernel so it hangs: the check-ins stop, and QEMU's watchdog
+    # must reset the VM, which then boots again. Test VMs reboot by themselves
+    # on a panic (panic=1; real VMs don't), so that's switched off first.
+    boot_before = vm.succeed("cat /proc/sys/kernel/random/boot_id")
+    vm.succeed("sysctl -w kernel.panic=0")
+    vm.succeed("(sleep 1; echo c > /proc/sysrq-trigger) >/dev/null 2>&1 &")
+    evt = vm.wait_for_qmp_event(lambda e: e["event"] == "WATCHDOG", timeout=120)
+    assert evt["data"]["action"] == "reset", evt
+    vm.connected = False
+    vm.wait_for_unit("multi-user.target")
+    assert vm.succeed("cat /proc/sys/kernel/random/boot_id") != boot_before
   '';
 }

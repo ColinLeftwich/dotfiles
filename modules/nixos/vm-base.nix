@@ -39,6 +39,10 @@
 
   services.qemuGuest.enable = true;
 
+  # systemd checks in with the VM's watchdog (QEMU's i6300esb, set to reset in
+  # OpenTofu); a guest frozen for this long is reset.
+  systemd.settings.Manager.RuntimeWatchdogSec = "30s";
+
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = false;
