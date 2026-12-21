@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [desktop, test, installer]
+        machine: [workstation, test, installer]
     steps:
       # The runner has about 14 GB free; a desktop closure needs more.
       - name: Free disk space

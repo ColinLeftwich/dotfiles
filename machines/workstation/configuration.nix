@@ -43,7 +43,7 @@
     };
   };
 
-  networking.hostName = "desktop";
+  networking.hostName = "workstation";
 
   # T3 Code server (`t3 up`, T3CODE_LAN=true) so the phone app can connect over the LAN.
   # TODO(fix later): this opens 3773 on every interface. Since tailscale is already
