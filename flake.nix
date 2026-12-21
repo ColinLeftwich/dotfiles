@@ -58,37 +58,46 @@
         modules = [path];
       };
   in {
-    checks.x86_64-linux = {
-      vm-base = import ./tests/vm-base.nix {
+    checks.x86_64-linux =
+      import ./tests/services.nix {
         inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
-      };
-      sops-pq = import ./tests/sops-pq.nix {
-        inherit inputs;
-        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
-      };
-      comin-signed = import ./tests/comin-signed.nix {
-        inherit inputs;
-        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
-      };
-      garage = import ./tests/garage.nix {
-        inherit inputs;
-        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
-      };
-      monitoring = import ./tests/monitoring.nix {
-        inherit inputs;
-        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
-      };
-      # The service template must build on the VM base.
-      service-template =
-        (mkNixOSConfig nixpkgs-stable {
-          imports = [./machines/test/configuration.nix ./templates/service.nix];
-        })
+      }
+      // {
+        vm-base = import ./tests/vm-base.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        sops-pq = import ./tests/sops-pq.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        comin-signed = import ./tests/comin-signed.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        garage = import ./tests/garage.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        monitoring = import ./tests/monitoring.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        paperless = import ./tests/paperless.nix {
+          inherit inputs;
+          pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+        };
+        # The service template must build on the VM base.
+        service-template =
+          (mkNixOSConfig nixpkgs-stable {
+            imports = [./machines/test/configuration.nix ./modules/nixos/backup.nix ./templates/service.nix];
+          })
         .config
         .system
         .build
         .toplevel;
-    };
+      };
 
     # `nix run .#provision -- <machine> --host <address>` (scripts/provision.sh).
     packages.x86_64-linux.provision = let
@@ -106,6 +115,11 @@
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
       garage = mkNixOSConfig nixpkgs-stable ./machines/garage/configuration.nix;
       monitoring = mkNixOSConfig nixpkgs-stable ./machines/monitoring/configuration.nix;
+      paperless = mkNixOSConfig nixpkgs-stable ./machines/paperless/configuration.nix;
+      anki = mkNixOSConfig nixpkgs-stable ./machines/anki/configuration.nix;
+      calibre-web = mkNixOSConfig nixpkgs-stable ./machines/calibre-web/configuration.nix;
+      syncthing = mkNixOSConfig nixpkgs-stable ./machines/syncthing/configuration.nix;
+      immich = mkNixOSConfig nixpkgs-stable ./machines/immich/configuration.nix;
       # aarch64: built on the desktop through emulation, not in CI.
       pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
     };
