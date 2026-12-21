@@ -85,8 +85,6 @@ in {
     service = ../services/immich.nix;
     unit = "immich-server.service";
     extraConfig = {lib, ...}: {
-      # Face search is heavy and not what this test is about.
-      services.immich.machine-learning.enable = lib.mkForce false;
       virtualisation.memorySize = lib.mkForce 4096;
     };
     addData = ''

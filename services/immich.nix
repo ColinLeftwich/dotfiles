@@ -6,8 +6,9 @@
     host = "127.0.0.1";
     port = 2283;
     mediaLocation = "/var/lib/immich";
-    # Face and object search.
-    machine-learning.enable = true;
+    # Face and object search: off, it's the heaviest part of the homelab's RAM
+    # (Colin, 2026-12-21).
+    machine-learning.enable = false;
     settings = {
       server.externalDomain = "https://${config.networking.fqdn}";
       newVersionCheck.enabled = false;
@@ -21,7 +22,7 @@
   services.postgresqlBackup.databases = ["immich"];
   services.restic.backups.data.paths = [config.services.immich.mediaLocation];
   systemd.services = {
-    restore-on-empty.before = ["immich-server.service" "immich-machine-learning.service"];
+    restore-on-empty.before = ["immich-server.service"];
     immich-server.requires = ["restore-on-empty.service"];
     tailscale-serve = {
       after = ["tailscaled.service" "tailscaled-autoconnect.service"];
