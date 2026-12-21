@@ -33,6 +33,12 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    # Servers and VMs pull their config from main and switch to it.
+    comin = {
+      url = "github:nlewo/comin";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     claude-desktop = {
       url = "github:aaddrick/claude-desktop-debian";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +64,10 @@
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };
       sops-pq = import ./tests/sops-pq.nix {
+        inherit inputs;
+        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+      };
+      comin-signed = import ./tests/comin-signed.nix {
         inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };

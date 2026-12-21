@@ -9,6 +9,7 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     inputs.disko.nixosModules.disko
+    ./comin.nix
   ];
 
   # Disk layout, applied by nixos-anywhere at install: the VM's one disk

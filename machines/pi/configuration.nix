@@ -2,7 +2,10 @@
 # Stable channel like the other servers. Set up from its SD image, written to
 # the microSD; `provision pi --here` then makes its keys.
 {pkgs, ...}: {
-  imports = [./hardware-configuration.nix];
+  imports = [
+    ./hardware-configuration.nix
+    ../../modules/nixos/comin.nix
+  ];
 
   networking.hostName = "pi";
 
