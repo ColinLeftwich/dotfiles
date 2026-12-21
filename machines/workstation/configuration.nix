@@ -53,4 +53,7 @@
   # Related: programs.nix-ld in modules/nixos/base.nix exists only because `t3 up`
   # downloads a prebuilt runtime; remove it if nixpkgs' t3code stops doing that.
   networking.firewall.allowedTCPPorts = [3773];
+
+  # Builds the Pi's aarch64 SD image here through emulation (QEMU).
+  boot.binfmt.emulatedSystems = ["aarch64-linux"];
 }
