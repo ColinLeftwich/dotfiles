@@ -29,5 +29,14 @@ in {
       }
     ];
     sshAllowedSignersPath = "${allowedSigners}";
+    # Each deployment reports to ntfy (deployment-and-ci D9): "deploys" topic,
+    # and "alerts" too when it failed.
+    postDeploymentCommand = pkgs.writeShellScript "comin-report" ''
+      msg="$COMIN_HOSTNAME: $COMIN_STATUS at ''${COMIN_GIT_SHA:0:7} ($COMIN_GIT_MSG)"
+      ${pkgs.curl}/bin/curl -fsS -d "$msg $COMIN_ERROR_MSG" http://monitoring:8080/deploys || true
+      if [ "$COMIN_STATUS" = failed ]; then
+        ${pkgs.curl}/bin/curl -fsS -H "Priority: high" -d "$msg $COMIN_ERROR_MSG" http://monitoring:8080/alerts || true
+      fi
+    '';
   };
 }

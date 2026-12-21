@@ -5,7 +5,38 @@
 # node: turns a real machine config into a test VM that boots with those
 # secrets (the key is in place before sops-nix runs) and doesn't try to join
 # Tailscale.
-{pkgs}: {
+{pkgs}: let
+  hex = n: s: builtins.substring 0 n (builtins.hashString "sha256" s);
+in rec {
+  # Garage's key format: GK + 24 hex digits, and a 64-digit hex secret.
+  garageKey = client: {
+    id = "GK${hex 24 "id-${client}"}";
+    secret = hex 64 "secret-${client}";
+  };
+  garageClients = ["syncthing" "immich" "paperless" "calibre-web" "anki" "monitoring" "workstation"];
+  garageSecrets = secrets "garage" {
+    tailscale.auth-key = "test";
+    garage = {
+      rpc-secret = hex 64 "rpc";
+      admin-token = "test-admin-token";
+      metrics-token = "test-metrics-token";
+      keys = pkgs.lib.genAttrs garageClients garageKey;
+    };
+  };
+  # The Garage VM, reachable on the test network (standing in for the tailnet).
+  garageNode = {
+    imports = [../modules/nixos/vm-base.nix ../services/garage.nix (node garageSecrets)];
+    networking.hostName = "garage";
+    networking.firewall.allowedTCPPorts = [3900 3903];
+    virtualisation.diskSize = 4096;
+  };
+  # A service VM's backup secrets for its own bucket.
+  backupSecrets = client: {
+    restic-password = "test-restic-${client}";
+    garage-key-id = (garageKey client).id;
+    garage-key-secret = (garageKey client).secret;
+  };
+
   secrets = name: values:
     pkgs.runCommand "${name}-test-secrets" {
       nativeBuildInputs = [pkgs.age pkgs.sops];

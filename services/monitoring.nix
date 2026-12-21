@@ -44,6 +44,14 @@
             annotations.summary = "{{ $labels.name }} failed on {{ $labels.instance }}";
           }
           {
+            # Each service VM's last good backup (modules/nixos/backup.nix).
+            alert = "BackupTooOld";
+            expr = "time() - homelab_backup_last_success_timestamp_seconds > 36 * 3600";
+            "for" = "1h";
+            labels.severity = "critical";
+            annotations.summary = "No good backup on {{ $labels.instance }} for over 36 hours";
+          }
+          {
             alert = "DiskAlmostFull";
             expr = ''node_filesystem_avail_bytes{fstype=~"ext4|vfat"} / node_filesystem_size_bytes < 0.10'';
             "for" = "15m";
@@ -134,7 +142,9 @@ in {
     settings = {
       # To set once the tailnet exists: the full MagicDNS name.
       base-url = "https://monitoring";
-      listen-http = "127.0.0.1:8080";
+      # Plain HTTP on the tailnet for machines posting failures (Tailscale
+      # encrypts it); the phone uses HTTPS through Tailscale Serve.
+      listen-http = ":8080";
       behind-proxy = true;
     };
   };
@@ -226,5 +236,5 @@ in {
   };
 
   # Loki takes logs from every machine's Alloy.
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [3100];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [3100 8080];
 }

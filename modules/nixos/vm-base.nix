@@ -14,6 +14,7 @@
     ./alloy.nix
     ./server-secrets.nix
     ./server-tailscale.nix
+    ./notify-failure.nix
   ];
 
   # Disk layout, applied by nixos-anywhere at install: the VM's one disk
@@ -79,6 +80,11 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  # The tailnet's MagicDNS domain: each VM is <name>.<tailnet>.ts.net, the
+  # name Tailscale Serve's HTTPS certificate is for. To set once the tailnet
+  # exists (Tailscale admin console, DNS page).
+  networking.domain = "tailnet-name.ts.net";
 
   time.timeZone = "America/Chicago";
 }

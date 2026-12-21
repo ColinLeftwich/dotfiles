@@ -6,36 +6,13 @@
   pkgs,
 }: let
   common = import ./common.nix {inherit pkgs;};
-  clients = ["syncthing" "immich" "paperless" "calibre-web" "anki" "monitoring" "workstation"];
-  # Garage's key format: GK + 24 hex digits, and a 64-digit hex secret.
-  hex = n: s: builtins.substring 0 n (builtins.hashString "sha256" s);
-  key = c: {
-    id = "GK${hex 24 "id-${c}"}";
-    secret = hex 64 "secret-${c}";
-  };
-  fixture = common.secrets "garage" {
-    tailscale.auth-key = "test";
-    garage = {
-      rpc-secret = hex 64 "rpc";
-      admin-token = "test-admin-token";
-      metrics-token = "test-metrics-token";
-      keys = pkgs.lib.genAttrs clients key;
-    };
-  };
-  immich = key "immich";
+  immich = common.garageKey "immich";
 in
   pkgs.testers.runNixOSTest {
     name = "garage";
     node.specialArgs = {inherit inputs;};
     nodes = {
-      garage = {
-        # The machine file minus its platform (the test framework sets that).
-        imports = [../modules/nixos/vm-base.nix ../services/garage.nix (common.node fixture)];
-        networking.hostName = "garage";
-        # The test network stands in for the tailnet.
-        networking.firewall.allowedTCPPorts = [3900 3903];
-        virtualisation.diskSize = 4096;
-      };
+      garage = common.garageNode;
       client = {pkgs, ...}: {
         environment.systemPackages = [pkgs.restic];
         environment.variables = {
