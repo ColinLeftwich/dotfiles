@@ -11,6 +11,7 @@
     ../../modules/nixos/kde.nix
     ../../modules/nixos/virtualization.nix
     ../../modules/nixos/node-exporter.nix
+    ../../modules/nixos/alloy.nix
     ../../modules/nixos/auto-upgrade.nix
     ../../modules/nixos/exfat.nix
 

@@ -16,7 +16,7 @@
     age-keygen -y $out/machine.txt | grep -q '^age1pq1'
 
     rules() { printf 'creation_rules:\n  - age: "%s"\n' "$1" > config.yaml; }
-    echo 'test-secret: hello-post-quantum' > plain.yaml
+    printf 'test-secret: hello-post-quantum\ntailscale:\n  auth-key: test\n' > plain.yaml
     rules "$(age-keygen -y $out/machine.txt),$(age-keygen -y $out/master.txt)"
     sops --config config.yaml encrypt plain.yaml > $out/secrets.yaml
     test "$(grep -c 'recipient: age1pq1' $out/secrets.yaml)" = 2
@@ -25,20 +25,16 @@
   node = {lib, ...}: {
     imports = [
       ../modules/nixos/vm-base.nix
-      inputs.sops-nix.nixosModules.sops
     ];
     disko.enableConfig = false;
     boot.loader.grub.enable = lib.mkForce false;
 
     # The real path, as provision puts it. The VM boots without it; the test
     # puts a key there and reruns activation, where sops-nix opens secrets.
-    sops.age.keyFile = "/var/lib/sops-nix/key.txt";
     system.extraDependencies = [fixture];
-    sops.age.sshKeyPaths = [];
-    sops.gnupg.sshKeyPaths = [];
-    # The secrets file is built by the test, so it doesn't exist at eval time.
-    sops.validateSopsFiles = false;
-    sops.defaultSopsFile = "${fixture}/secrets.yaml";
+    sops.defaultSopsFile = lib.mkForce "${fixture}/secrets.yaml";
+    services.tailscale.authKeyFile = lib.mkForce null;
+    services.comin.enable = lib.mkForce false;
     sops.secrets.test-secret = {
       owner = "colin";
       mode = "0400";

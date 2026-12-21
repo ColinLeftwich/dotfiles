@@ -37,12 +37,14 @@
     git -C $out/signed.git cat-file -p main | grep -q 'BEGIN SSH SIGNATURE'
   '';
 
-  node = repo: {lib, ...}: {
-    imports = [../modules/nixos/vm-base.nix];
-    disko.enableConfig = false;
-    boot.loader.grub.enable = lib.mkForce false;
+  common = import ./common.nix {inherit pkgs;};
+  secrets = common.secrets "comin-signed" {tailscale.auth-key = "test";};
 
+  node = repo: {lib, ...}: {
+    imports = [../modules/nixos/vm-base.nix (common.node secrets)];
     services.comin = {
+      # The test helper switches comin off; this test is about comin.
+      enable = lib.mkOverride 40 true;
       remotes = lib.mkForce [
         {
           name = "origin";

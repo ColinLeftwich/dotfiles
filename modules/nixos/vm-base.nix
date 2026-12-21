@@ -11,6 +11,9 @@
     inputs.disko.nixosModules.disko
     ./comin.nix
     ./node-exporter.nix
+    ./alloy.nix
+    ./server-secrets.nix
+    ./server-tailscale.nix
   ];
 
   # Disk layout, applied by nixos-anywhere at install: the VM's one disk

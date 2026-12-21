@@ -6,6 +6,7 @@
     ./hardware-configuration.nix
     ../../modules/nixos/comin.nix
     ../../modules/nixos/node-exporter.nix
+    ../../modules/nixos/alloy.nix
   ];
 
   networking.hostName = "pi";
