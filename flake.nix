@@ -51,6 +51,10 @@
         inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
       };
+      sops-pq = import ./tests/sops-pq.nix {
+        inherit inputs;
+        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+      };
       # The service template must build on the VM base.
       service-template =
         (mkNixOSConfig nixpkgs-stable {
