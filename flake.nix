@@ -27,6 +27,12 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    # Raspberry Pi 5 board profile (only the pi uses it).
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     claude-desktop = {
       url = "github:aaddrick/claude-desktop-debian";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -80,6 +86,8 @@
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
       test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
+      # aarch64: built on the desktop through emulation, not in CI.
+      pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
     };
   };
 }
