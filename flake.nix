@@ -68,7 +68,7 @@
     in
       pkgs.writeShellApplication {
         name = "provision";
-        runtimeInputs = with pkgs; [openssh ssh-to-age sops git gh curl jq nixos-anywhere];
+        runtimeInputs = with pkgs; [openssh age sops git gh curl jq nixos-anywhere];
         text = builtins.readFile ./scripts/provision.sh;
       };
 

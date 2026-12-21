@@ -44,6 +44,14 @@
     settings.PasswordAuthentication = false;
     settings.KbdInteractiveAuthentication = false;
     settings.PermitRootLogin = "no";
+    # One host key, hybrid post-quantum, put in place by provision; no RSA or
+    # ed25519 host keys.
+    hostKeys = [
+      {
+        type = "mldsa44-ed25519";
+        path = "/etc/ssh/ssh_host_mldsa44-ed25519_key";
+      }
+    ];
   };
 
   users.users.colin = {
