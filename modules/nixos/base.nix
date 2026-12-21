@@ -77,10 +77,9 @@
     sops
   ];
 
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
+  # SSH agent: plain OpenSSH's. GPG isn't used for signing or SSH any more
+  # (commits are signed with the Colin key over SSH).
+  programs.ssh.startAgent = true;
 
   system.stateVersion = "25.05";
 }
