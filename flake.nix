@@ -54,7 +54,6 @@
       framework = mkNixOSConfig nixpkgs ./machines/framework/configuration.nix;
       pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
       installer = mkNixOSConfig nixpkgs-stable ./machines/installer/configuration.nix;
-      test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
     };
 
     checks.x86_64-linux = {

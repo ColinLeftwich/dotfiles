@@ -1,8 +1,7 @@
-# The VMs on Proxmox. Adding one is a line in this list, then `create-vm <name>`.
+# The VMs on Proxmox. Adding one is a line in this list, then `create-vm <name>`:
+#   example = { id = 200, cores = 2, memory_mb = 2048, disk_gb = 10 }
 locals {
-  vms = {
-    test = { id = 900, cores = 2, memory_mb = 2048, disk_gb = 10 }
-  }
+  vms = {}
 }
 
 terraform {
