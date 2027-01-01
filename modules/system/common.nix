@@ -13,7 +13,7 @@
     options = "--delete-older-than 7d";
   };
 
-  sops.defaultSopsFile = ../secrets/secrets.yaml;
+  sops.defaultSopsFile = ../../secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
   sops.age.keyFile = "/home/colin/.config/sops/age/keys.txt";
 
@@ -45,7 +45,7 @@
     extraGroups = ["networkmanager" "wheel"];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keyFiles = [
-      (builtins.path {path = ../colin.keys;})
+      (builtins.path {path = ../../colin.keys;})
     ];
   };
 

@@ -2,16 +2,16 @@
   imports = [
     ./hardware-configuration.nix
     ../personal.nix
-    ../../system/kde.nix
-    ../../system/nvidia.nix
-    ../../system/phones.nix
-    ../../system/auto-upgrade.nix
-    ../../system/backup-documents.nix
+    ../../modules/system/kde.nix
+    ../../modules/system/nvidia.nix
+    ../../modules/system/phones.nix
+    ../../modules/system/auto-upgrade.nix
+    ../../modules/system/backup-documents.nix
   ];
 
   home-manager.users.colin.imports = [
-    ../../home/kde.nix
-    ../../home/obs.nix
+    ../../modules/home/kde.nix
+    ../../modules/home/obs.nix
   ];
 
   networking.hostName = "workstation";

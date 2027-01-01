@@ -4,21 +4,20 @@
   ...
 }: {
   imports = [
-    ../system/common.nix
-    ../system/boot.nix
-    ../system/graphical.nix
-    ../system/development.nix
-    ../system/virtualization.nix
-    ../system/exfat.nix
-    ../system/tailscale.nix
-    ../system/home-manager.nix
+    ../modules/system/common.nix
+    ../modules/system/boot.nix
+    ../modules/system/graphical.nix
+    ../modules/system/development.nix
+    ../modules/system/virtualization.nix
+    ../modules/system/exfat.nix
+    ../modules/system/tailscale.nix
+    ../modules/system/home-manager.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.overlays = [inputs.claude-desktop.overlays.default];
 
   networking.networkmanager.enable = true;
-  boot.kernel.sysctl."kernel.yama.ptrace_scope" = 0;
 
   programs.gnupg.agent = {
     enable = true;

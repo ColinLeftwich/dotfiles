@@ -2,7 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ../personal.nix
-    ../../system/gnome.nix
+    ../../modules/system/gnome.nix
   ];
 
   networking.hostName = "framework";
