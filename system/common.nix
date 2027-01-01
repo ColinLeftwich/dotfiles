@@ -3,6 +3,8 @@
   inputs,
   ...
 }: {
+  imports = [inputs.sops-nix.nixosModules.sops];
+
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   nix.gc = {
@@ -11,7 +13,7 @@
     options = "--delete-older-than 7d";
   };
 
-  sops.defaultSopsFile = ../../secrets/secrets.yaml;
+  sops.defaultSopsFile = ../secrets/secrets.yaml;
   sops.defaultSopsFormat = "yaml";
   sops.age.keyFile = "/home/colin/.config/sops/age/keys.txt";
 
@@ -35,12 +37,7 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  networking.networkmanager.enable = true;
   programs.zsh.enable = true;
-
-  # Run generic-linux binaries that tools download at runtime
-  # (e.g. `t3 up` fetches and executes a pinned prebuilt t3 runtime).
-  programs.nix-ld.enable = true;
 
   users.users.colin = {
     isNormalUser = true;
@@ -48,24 +45,15 @@
     extraGroups = ["networkmanager" "wheel"];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keyFiles = [
-      (builtins.path {path = ../../colin.keys;})
+      (builtins.path {path = ../colin.keys;})
     ];
   };
-
-  nixpkgs.config.allowUnfree = true;
-
-  nixpkgs.overlays = [inputs.claude-desktop.overlays.default];
 
   environment.systemPackages = with pkgs; [
     git
     vim
     sops
   ];
-
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
 
   system.stateVersion = "25.05";
 }
