@@ -86,6 +86,15 @@
         runtimeInputs = [pkgs.age pkgs.openssh pkgs.nixos-anywhere];
         text = builtins.readFile ./scripts/install-vm.sh;
       };
+      create-vm = pkgs.writeShellApplication {
+        name = "create-vm";
+        runtimeInputs = [
+          (pkgs.opentofu.withPlugins (plugins: [plugins.bpg_proxmox]))
+          pkgs.jq
+          self.packages.x86_64-linux.install-vm
+        ];
+        text = builtins.readFile ./scripts/create-vm.sh;
+      };
       edit-secrets = pkgs.writeShellApplication {
         name = "edit-secrets";
         runtimeInputs = [pkgs.age pkgs.sops];
