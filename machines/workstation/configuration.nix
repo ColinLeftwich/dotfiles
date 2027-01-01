@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
-    ../personal.nix
+    ../../modules/profiles/personal.nix
     ../../modules/system/kde.nix
     ../../modules/system/nvidia.nix
     ../../modules/system/phones.nix

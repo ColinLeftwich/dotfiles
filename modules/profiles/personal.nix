@@ -4,14 +4,14 @@
   ...
 }: {
   imports = [
-    ../modules/system/common.nix
-    ../modules/system/boot.nix
-    ../modules/system/graphical.nix
-    ../modules/system/development.nix
-    ../modules/system/virtualization.nix
-    ../modules/system/exfat.nix
-    ../modules/system/tailscale.nix
-    ../modules/system/home-manager.nix
+    ../system/common.nix
+    ../system/boot.nix
+    ../system/graphical.nix
+    ../system/development.nix
+    ../system/virtualization.nix
+    ../system/exfat.nix
+    ../system/tailscale.nix
+    ../system/home-manager.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
