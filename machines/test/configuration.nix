@@ -1,5 +1,5 @@
 {
-  imports = [../../modules/profiles/server.nix];
+  imports = [../../modules/profiles/vm.nix];
 
   networking.hostName = "test";
 
