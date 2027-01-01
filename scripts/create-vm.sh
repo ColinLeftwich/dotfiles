@@ -21,7 +21,11 @@ trap 'rm -rf "$work"' EXIT
 cp vms/main.tf "$work"
 
 tofu -chdir="$work" init >/dev/null
-tofu -chdir="$work" apply -state="$HOME/core/vms.tfstate"
-address=$(tofu -chdir="$work" output -state="$HOME/core/vms.tfstate" -json addresses | jq -re ".\"$machine\"")
+# Only this VM. Without -target, a VM missing from the list would be deleted.
+tofu -chdir="$work" apply -state="$HOME/core/vms.tfstate" -target="proxmox_virtual_environment_vm.vm[\"$machine\"]"
+address=$(tofu -chdir="$work" output -state="$HOME/core/vms.tfstate" -json addresses | jq -re ".\"$machine\"") || {
+  echo "$machine has no address. Is it in vms/main.tf?"
+  exit 1
+}
 
 install-vm "$machine" "$address"
