@@ -28,8 +28,8 @@
     thunderbird
   ];
 
-  # T3 Code, for the phone app. TODO: open this on tailscale0 only.
-  networking.firewall.allowedTCPPorts = [3773];
+  # T3 Code, for the phone app.
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [3773];
 
   # Builds the Pi's aarch64 SD image here through emulation (QEMU).
   boot.binfmt.emulatedSystems = ["aarch64-linux"];
