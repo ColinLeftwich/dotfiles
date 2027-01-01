@@ -71,6 +71,26 @@
     };
 
     packages.x86_64-linux = {
+      make-master-key = pkgs.writeShellApplication {
+        name = "make-master-key";
+        runtimeInputs = [pkgs.age pkgs.ncurses];
+        text = builtins.readFile ./scripts/make-master-key.sh;
+      };
+      make-machine-keys = pkgs.writeShellApplication {
+        name = "make-machine-keys";
+        runtimeInputs = [pkgs.age pkgs.openssh];
+        text = builtins.readFile ./scripts/make-machine-keys.sh;
+      };
+      install-vm = pkgs.writeShellApplication {
+        name = "install-vm";
+        runtimeInputs = [pkgs.age pkgs.openssh pkgs.nixos-anywhere];
+        text = builtins.readFile ./scripts/install-vm.sh;
+      };
+      edit-secrets = pkgs.writeShellApplication {
+        name = "edit-secrets";
+        runtimeInputs = [pkgs.age pkgs.sops];
+        text = builtins.readFile ./scripts/edit-secrets.sh;
+      };
       test-signed-updates = import ./tests/signed-updates.nix {
         inherit inputs;
         pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
