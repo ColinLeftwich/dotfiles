@@ -13,10 +13,6 @@
     options = "--delete-older-than 7d";
   };
 
-  sops.defaultSopsFile = ../../secrets/secrets.yaml;
-  sops.defaultSopsFormat = "yaml";
-  sops.age.keyFile = "/home/colin/.config/sops/age/keys.txt";
-
   services.openssh = {
     enable = true;
     settings.PasswordAuthentication = false;

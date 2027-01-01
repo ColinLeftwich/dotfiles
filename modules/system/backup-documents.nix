@@ -5,6 +5,8 @@
 }: {
   environment.systemPackages = [pkgs.restic];
 
+  sops.defaultSopsFile = ../../secrets/secrets.yaml;
+  sops.age.keyFile = "/home/colin/.config/sops/age/keys.txt";
   sops.secrets = {
     "minio/root_user" = {};
     "minio/root_password" = {};

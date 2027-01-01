@@ -70,9 +70,15 @@
       '';
     };
 
-    packages.x86_64-linux.test-signed-updates = import ./tests/signed-updates.nix {
-      inherit inputs;
-      pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+    packages.x86_64-linux = {
+      test-signed-updates = import ./tests/signed-updates.nix {
+        inherit inputs;
+        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+      };
+      test-machine-secrets = import ./tests/machine-secrets.nix {
+        inherit inputs;
+        pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
+      };
     };
   };
 }
