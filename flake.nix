@@ -33,6 +33,7 @@
   in {
     nixosConfigurations = {
       workstation = mkNixOSConfig ./machines/workstation/configuration.nix;
+      framework = mkNixOSConfig ./machines/framework/configuration.nix;
     };
   };
 }

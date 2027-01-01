@@ -6,7 +6,6 @@
     useUserPackages = true;
     users.colin.imports = [
       ../home/common.nix
-      ../home/packages.nix
       ../home/shells.nix
       ../home/alacritty.nix
       ../home/zeditor.nix

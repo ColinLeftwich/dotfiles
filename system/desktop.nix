@@ -10,10 +10,6 @@
   hardware.bluetooth.enable = true;
   hardware.graphics.enable = true;
 
-  # Run generic-linux binaries that tools download at runtime
-  # (e.g. `t3 up` fetches and executes a pinned prebuilt t3 runtime).
-  programs.nix-ld.enable = true;
-
   programs.gnupg.agent = {
     enable = true;
     enableSSHSupport = true;

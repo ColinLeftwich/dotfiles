@@ -1,7 +1,7 @@
-{
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
-    ../../roles/personal-computer.nix
+    ../personal.nix
     ../../system/kde.nix
     ../../system/nvidia.nix
     ../../system/phones.nix
@@ -15,6 +15,18 @@
   ];
 
   networking.hostName = "workstation";
+
+  users.users.colin.packages = with pkgs; [
+    bitwarden-cli
+    claude-desktop-fhs
+    fastfetch
+    kicad
+    opencode
+    opencode-desktop
+    railway
+    t3code
+    thunderbird
+  ];
 
   # T3 Code, for the phone app. TODO: open this on tailscale0 only.
   networking.firewall.allowedTCPPorts = [3773];
