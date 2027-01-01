@@ -38,6 +38,7 @@
   hardware.graphics.enable32Bit = true;
 
   users.users.colin.packages = with pkgs; [
+    claude-desktop-fhs
     curl
     eza
     ffmpeg

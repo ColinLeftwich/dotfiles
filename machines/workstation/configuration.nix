@@ -18,7 +18,6 @@
 
   users.users.colin.packages = with pkgs; [
     bitwarden-cli
-    claude-desktop-fhs
     fastfetch
     kicad
     opencode
