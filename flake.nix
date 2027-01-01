@@ -30,10 +30,24 @@
         specialArgs = {inherit inputs;};
         modules = [path];
       };
+    pkgs = nixpkgs.legacyPackages.x86_64-linux;
   in {
     nixosConfigurations = {
       workstation = mkNixOSConfig ./machines/workstation/configuration.nix;
       framework = mkNixOSConfig ./machines/framework/configuration.nix;
+    };
+
+    checks.x86_64-linux = {
+      formatting = pkgs.runCommand "formatting" {} ''
+        ${pkgs.alejandra}/bin/alejandra --check ${self}
+        touch $out
+      '';
+
+      unused-code = pkgs.runCommand "unused-code" {} ''
+        cd ${self}
+        ${pkgs.deadnix}/bin/deadnix --fail . --exclude machines/*/hardware-configuration.nix
+        touch $out
+      '';
     };
   };
 }

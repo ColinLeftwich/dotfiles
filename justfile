@@ -6,5 +6,8 @@ rebuild machine="$MACHINE": fmt
 test machine="$MACHINE": fmt
 	sudo nixos-rebuild test --flake ~/dotfiles#{{machine}}
 
+check:
+	nix flake check
+
 fmt:
 	alejandra . &>/dev/null

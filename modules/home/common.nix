@@ -1,8 +1,4 @@
 {
-  config,
-  pkgs,
-  ...
-}: {
   home.username = "colin";
   home.homeDirectory = "/home/colin";
   home.stateVersion = "25.05";
