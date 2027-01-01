@@ -32,4 +32,6 @@
 
   # Builds the Pi's aarch64 SD image here through emulation (QEMU).
   boot.binfmt.emulatedSystems = ["aarch64-linux"];
+
+  system.stateVersion = "25.05";
 }

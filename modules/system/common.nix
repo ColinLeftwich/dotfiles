@@ -54,6 +54,4 @@
     vim
     sops
   ];
-
-  system.stateVersion = "25.05";
 }

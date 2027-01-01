@@ -15,4 +15,6 @@
     kdePackages.kate
     proton-vpn
   ];
+
+  system.stateVersion = "25.05";
 }

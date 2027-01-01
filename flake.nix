@@ -3,6 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -23,18 +29,20 @@
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-stable,
     ...
   } @ inputs: let
-    mkNixOSConfig = path:
-      nixpkgs.lib.nixosSystem {
+    mkNixOSConfig = channel: path:
+      channel.lib.nixosSystem {
         specialArgs = {inherit inputs;};
         modules = [path];
       };
     pkgs = nixpkgs.legacyPackages.x86_64-linux;
   in {
     nixosConfigurations = {
-      workstation = mkNixOSConfig ./machines/workstation/configuration.nix;
-      framework = mkNixOSConfig ./machines/framework/configuration.nix;
+      workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
+      framework = mkNixOSConfig nixpkgs ./machines/framework/configuration.nix;
+      pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
     };
 
     checks.x86_64-linux = {
