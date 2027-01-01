@@ -10,4 +10,4 @@ check:
 	nix flake check
 
 fmt:
-	alejandra . &>/dev/null
+	alejandra -q .
