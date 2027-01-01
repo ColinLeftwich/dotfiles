@@ -2,6 +2,7 @@
   imports = [
     (modulesPath + "/profiles/qemu-guest.nix")
     ../system/common.nix
+    ../system/signed-updates.nix
     ../system/vm-disk.nix
     ../system/tailscale.nix
   ];

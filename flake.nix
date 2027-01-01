@@ -15,6 +15,11 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    comin = {
+      url = "github:nlewo/comin/v0.15.0";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -63,6 +68,11 @@
         ${pkgs.deadnix}/bin/deadnix --fail . --exclude machines/*/hardware-configuration.nix
         touch $out
       '';
+    };
+
+    packages.x86_64-linux.test-signed-updates = import ./tests/signed-updates.nix {
+      inherit inputs;
+      pkgs = nixpkgs-stable.legacyPackages.x86_64-linux;
     };
   };
 }
