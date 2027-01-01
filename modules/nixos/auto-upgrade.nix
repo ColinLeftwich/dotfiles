@@ -6,7 +6,7 @@
   environment.etc."nixos".source = "/home/colin/dotfiles";
 
   system.autoUpgrade = {
-    enable = true;
+    enable = false;
     allowReboot = true;
     dates = "03:00";
     flake = "/etc/nixos#${config.networking.hostName}";

@@ -1,22 +1,4 @@
-{pkgs, ...}: let
-  # nixpkgs' Discord 1.0.171 stages its modules in ~/.config/discord/<version>/modules,
-  # but this Discord build looks in ~/.config/discord/module_data and crashes with
-  # "Cannot find module 'discord_desktop_core'". Point it at the modules in the store
-  # instead (they're already pinned there; updates are disabled anyway).
-  # Drop this once nixpkgs fixes the package.
-  discord = pkgs.discord.override {
-    unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
-      postInstall =
-        (old.postInstall or "")
-        + ''
-          info=$out/opt/Discord/resources/build_info.json
-          ${pkgs.jq}/bin/jq --arg mods "$out/opt/Discord/modules" \
-            '. + {disableUpdater: true, localModulesRoot: $mods}' "$info" > "$info.new"
-          mv "$info.new" "$info"
-        '';
-    });
-  };
-in {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     neovim
     yazi
@@ -61,9 +43,9 @@ in {
     ueberzugpp
     ripgrep
     typst
-    discord # patched, see above
     github-cli
+    railway
+    bitwarden-cli
     fastfetch
-    # protonvpn-gui
   ];
 }
