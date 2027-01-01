@@ -9,7 +9,6 @@
   users.users.colin.packages = with pkgs; [
     alejandra
     claude-code
-    code-cursor
     delta
     github-cli
     just

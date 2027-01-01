@@ -11,7 +11,6 @@
 
   users.users.colin.packages = with pkgs; [
     anki-bin
-    discord
     kdePackages.filelight
     kdePackages.kate
     proton-vpn
