@@ -10,6 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,6 +48,7 @@
       workstation = mkNixOSConfig nixpkgs ./machines/workstation/configuration.nix;
       framework = mkNixOSConfig nixpkgs ./machines/framework/configuration.nix;
       pi = mkNixOSConfig nixpkgs-stable ./machines/pi/configuration.nix;
+      test = mkNixOSConfig nixpkgs-stable ./machines/test/configuration.nix;
     };
 
     checks.x86_64-linux = {
