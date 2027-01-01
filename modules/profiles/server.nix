@@ -9,4 +9,6 @@
   nixpkgs.hostPlatform = "x86_64-linux";
 
   services.qemuGuest.enable = true;
+
+  security.sudo.wheelNeedsPassword = false;
 }
